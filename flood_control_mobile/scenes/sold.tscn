@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbm04twretc5m"]
+
+[ext_resource type="AudioStream" uid="uid://be62wo5j7sad3" path="res://assets/audio/cash-register-kaching-sound-effect-125042.mp3" id="1_sbqly"]
+
+[node name="sold" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_sbqly")

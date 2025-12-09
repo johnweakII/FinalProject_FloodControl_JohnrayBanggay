@@ -1,0 +1,485 @@
+[gd_scene load_steps=30 format=3 uid="uid://vr2snpg305e"]
+
+[ext_resource type="Script" uid="uid://qpdg18v05oor" path="res://scenes/select_level.gd" id="1_4m33b"]
+[ext_resource type="Texture2D" uid="uid://dm4w4nogyexe4" path="res://assets/background/bg (3).png" id="1_nbi75"]
+[ext_resource type="Texture2D" uid="uid://d1c453ed8dsb0" path="res://assets/icon/piggybank.png" id="3_3dpjd"]
+[ext_resource type="FontFile" uid="uid://dpedqfbqhi4ku" path="res://assets/fonts/pixel-game/Pixel Game.otf" id="3_ko5yx"]
+[ext_resource type="Texture2D" uid="uid://capyis32sma4g" path="res://assets/buttons/UI PACK/UI PACK/SmallButtons/UI-1.png" id="3_sgmts"]
+[ext_resource type="Texture2D" uid="uid://4aci77f5xgp3" path="res://assets/buttons/UI PACK/UI PACK/SmallButtons/UI-8.png" id="4_ce2fv"]
+[ext_resource type="Texture2D" uid="uid://d5oxcpjkclro" path="res://assets/buttons/UI PACK/UI PACK/SmallButtons/UI-2.png" id="5_ilfnd"]
+[ext_resource type="Texture2D" uid="uid://b3vsm63dsosts" path="res://assets/sprite/pixil-frame-0.png" id="9_ce2fv"]
+[ext_resource type="Texture2D" uid="uid://d2g10i1f8y52s" path="res://assets/buttons/UI PACK/UI PACK/SmallButtons/UI-9.png" id="9_n7idy"]
+[ext_resource type="Texture2D" uid="uid://c0ggkcmk43vp5" path="res://assets/sprite/pixil-frame-0 (6).png" id="10_uf8k0"]
+[ext_resource type="FontFile" uid="uid://brd245cvb76hg" path="res://assets/fonts/west-england/west_england/west_england.ttf" id="11_n7idy"]
+[ext_resource type="Texture2D" uid="uid://bvw0e4uq5suev" path="res://assets/sprite/pixil-frame-0 (10).png" id="12_wa6dx"]
+[ext_resource type="Texture2D" uid="uid://bmm1d71hi3xh3" path="res://assets/buttons/UI PACK/UI PACK/LargeButton/UI-01.png" id="13_qanov"]
+[ext_resource type="Texture2D" uid="uid://dxksmywomqlye" path="res://assets/sprite/pixil-frame-0 (7).png" id="13_sgmts"]
+[ext_resource type="PackedScene" uid="uid://8pqu04nbfotf" path="res://scenes/loading_screen.tscn" id="14_sgmts"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ffrrg"]
+texture = ExtResource("1_nbi75")
+modulate_color = Color(0.615686, 0.615686, 0.615686, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pakxf"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_ygfdi"]
+_limits = [0.0, 2.3, 0.0, 1.0]
+_data = [Vector2(0, 0.982023), 0.0, 0.0, 0, 0, Vector2(1e-05, 1.13708), 0.0, 0.0, 0, 0, Vector2(0.0514706, 0), 0.0, 0.0, 0, 0, Vector2(0.169118, 1.80899), 0.0, 0.0, 0, 0, Vector2(0.529412, 2.3), 0.0, 0.0, 0, 0, Vector2(0.933824, 0.723596), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_8qtwp"]
+curve = SubResource("Curve_ygfdi")
+
+[sub_resource type="Gradient" id="Gradient_axre5"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.986752, 0.986752, 0.986752, 0.0784314, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0o4t1"]
+gradient = SubResource("Gradient_axre5")
+
+[sub_resource type="Curve" id="Curve_xo08m"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_mu1ct"]
+_limits = [0.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 30), -34.0546, -34.0546, 0, 0, Vector2(0.404412, 30), 0.0, 0.0, 0, 0, Vector2(1, 14.4944), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_hrlgw"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_w44g7"]
+curve_x = SubResource("Curve_xo08m")
+curve_y = SubResource("Curve_mu1ct")
+curve_z = SubResource("Curve_hrlgw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dnddq"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -200, 0)
+emission_shape = 3
+emission_box_extents = Vector3(570, 1, 1)
+gravity = Vector3(0, 4550, 0)
+scale_min = 0.2
+scale_over_velocity_curve = SubResource("CurveXYZTexture_w44g7")
+color_initial_ramp = SubResource("GradientTexture1D_0o4t1")
+alpha_curve = SubResource("CurveTexture_8qtwp")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7idy"]
+bg_color = Color(0.0862745, 0.101961, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.635294, 0.227451, 0, 1)
+corner_radius_top_left = 72
+corner_radius_top_right = 72
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.705003, 0.419856, 0.094879, 0.6)
+shadow_size = 15
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7idy"]
+atlas = ExtResource("10_uf8k0")
+region = Rect2(76.6839, 35.8885, 15.3947, 17.9605)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce2fv"]
+atlas = ExtResource("13_sgmts")
+region = Rect2(79.7629, 39.9938, 15.9079, 15.3947)
+
+[node name="SELECT_LEVEL" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4m33b")
+metadata/_edit_vertical_guides_ = [18.0]
+
+[node name="BACKGROUND" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ffrrg")
+
+[node name="RAIN" type="GPUParticles2D" parent="BACKGROUND"]
+material = SubResource("CanvasItemMaterial_pakxf")
+position = Vector2(571, 213)
+amount = 1000
+lifetime = 0.5
+preprocess = 0.5
+visibility_rect = Rect2(-100, -100, 700, 100)
+process_material = SubResource("ParticleProcessMaterial_dnddq")
+
+[node name="BUTTONSHOLDER" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 19.0
+offset_right = 1091.0
+offset_bottom = 623.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7idy")
+
+[node name="LVL1" type="TextureButton" parent="BUTTONSHOLDER"]
+self_modulate = Color(0.941176, 0.694118, 0.513726, 1)
+layout_mode = 0
+offset_left = 144.0
+offset_top = 150.0
+offset_right = 320.0
+offset_bottom = 329.0
+texture_normal = ExtResource("3_sgmts")
+texture_pressed = ExtResource("4_ce2fv")
+texture_hover = ExtResource("5_ilfnd")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BUTTONSHOLDER/LVL1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 61.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93408, 0.93408, 0.93408, 1)
+theme_override_colors/font_outline_color = Color(0.368099, 0.241194, 0.0259317, 1)
+theme_override_constants/outline_size = 21
+theme_override_fonts/font = ExtResource("3_ko5yx")
+theme_override_font_sizes/font_size = 100
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="BUTTONSHOLDER/LVL1"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 78.0
+texture = ExtResource("3_3dpjd")
+expand_mode = 1
+
+[node name="LVL2" type="TextureButton" parent="BUTTONSHOLDER"]
+modulate = Color(0.894922, 0.894922, 0.894922, 1)
+self_modulate = Color(0.941176, 0.694118, 0.513726, 1)
+layout_mode = 0
+offset_left = 387.0
+offset_top = 150.0
+offset_right = 563.0
+offset_bottom = 329.0
+disabled = true
+texture_normal = ExtResource("3_sgmts")
+texture_pressed = ExtResource("4_ce2fv")
+texture_hover = ExtResource("5_ilfnd")
+texture_disabled = ExtResource("9_n7idy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BUTTONSHOLDER/LVL2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 61.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93408, 0.93408, 0.93408, 1)
+theme_override_colors/font_outline_color = Color(0.368099, 0.241194, 0.0259317, 1)
+theme_override_constants/outline_size = 21
+theme_override_fonts/font = ExtResource("3_ko5yx")
+theme_override_font_sizes/font_size = 100
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="BUTTONSHOLDER/LVL2"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 78.0
+texture = ExtResource("3_3dpjd")
+expand_mode = 1
+
+[node name="lock2" type="TextureRect" parent="BUTTONSHOLDER/LVL2"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -15.0
+offset_right = 290.0
+offset_bottom = 165.0
+texture = ExtResource("9_ce2fv")
+expand_mode = 1
+
+[node name="LVL3" type="TextureButton" parent="BUTTONSHOLDER"]
+modulate = Color(0.894922, 0.894922, 0.894922, 1)
+self_modulate = Color(0.941176, 0.694118, 0.513726, 1)
+layout_mode = 0
+offset_left = 636.0
+offset_top = 150.0
+offset_right = 812.0
+offset_bottom = 329.0
+disabled = true
+texture_normal = ExtResource("3_sgmts")
+texture_pressed = ExtResource("4_ce2fv")
+texture_hover = ExtResource("5_ilfnd")
+texture_disabled = ExtResource("9_n7idy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BUTTONSHOLDER/LVL3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 61.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93408, 0.93408, 0.93408, 1)
+theme_override_colors/font_outline_color = Color(0.368099, 0.241194, 0.0259317, 1)
+theme_override_constants/outline_size = 21
+theme_override_fonts/font = ExtResource("3_ko5yx")
+theme_override_font_sizes/font_size = 100
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="BUTTONSHOLDER/LVL3"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 78.0
+texture = ExtResource("3_3dpjd")
+expand_mode = 1
+
+[node name="lock3" type="TextureRect" parent="BUTTONSHOLDER/LVL3"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -15.0
+offset_right = 290.0
+offset_bottom = 165.0
+texture = ExtResource("9_ce2fv")
+expand_mode = 1
+
+[node name="LVL4" type="TextureButton" parent="BUTTONSHOLDER"]
+modulate = Color(0.894922, 0.894922, 0.894922, 1)
+self_modulate = Color(0.941176, 0.694118, 0.513726, 1)
+layout_mode = 0
+offset_left = 272.0
+offset_top = 352.0
+offset_right = 448.0
+offset_bottom = 531.0
+disabled = true
+texture_normal = ExtResource("3_sgmts")
+texture_pressed = ExtResource("4_ce2fv")
+texture_hover = ExtResource("5_ilfnd")
+texture_disabled = ExtResource("9_n7idy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BUTTONSHOLDER/LVL4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 61.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93408, 0.93408, 0.93408, 1)
+theme_override_colors/font_outline_color = Color(0.368099, 0.241194, 0.0259317, 1)
+theme_override_constants/outline_size = 21
+theme_override_fonts/font = ExtResource("3_ko5yx")
+theme_override_font_sizes/font_size = 100
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="BUTTONSHOLDER/LVL4"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 78.0
+texture = ExtResource("3_3dpjd")
+expand_mode = 1
+
+[node name="lock4" type="TextureRect" parent="BUTTONSHOLDER/LVL4"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -15.0
+offset_right = 290.0
+offset_bottom = 165.0
+texture = ExtResource("9_ce2fv")
+expand_mode = 1
+
+[node name="LVL5" type="TextureButton" parent="BUTTONSHOLDER"]
+modulate = Color(0.894922, 0.894922, 0.894922, 1)
+self_modulate = Color(0.941176, 0.694118, 0.513726, 1)
+layout_mode = 0
+offset_left = 526.0
+offset_top = 352.0
+offset_right = 702.0
+offset_bottom = 531.0
+disabled = true
+texture_normal = ExtResource("3_sgmts")
+texture_pressed = ExtResource("4_ce2fv")
+texture_hover = ExtResource("5_ilfnd")
+texture_disabled = ExtResource("9_n7idy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BUTTONSHOLDER/LVL5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 61.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93408, 0.93408, 0.93408, 1)
+theme_override_colors/font_outline_color = Color(0.368099, 0.241194, 0.0259317, 1)
+theme_override_constants/outline_size = 21
+theme_override_fonts/font = ExtResource("3_ko5yx")
+theme_override_font_sizes/font_size = 100
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="BUTTONSHOLDER/LVL5"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 78.0
+texture = ExtResource("3_3dpjd")
+expand_mode = 1
+
+[node name="lock5" type="TextureRect" parent="BUTTONSHOLDER/LVL5"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -15.0
+offset_right = 290.0
+offset_bottom = 165.0
+texture = ExtResource("9_ce2fv")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="BUTTONSHOLDER"]
+modulate = Color(1, 0.650377, 0.329003, 1)
+layout_mode = 0
+offset_left = -12.0
+offset_right = 993.0
+offset_bottom = 104.0
+texture = ExtResource("13_qanov")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 41.0
+offset_right = 894.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(0.944965, 0.780043, 0.157832, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 11
+theme_override_constants/outline_size = 14
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = ExtResource("11_n7idy")
+theme_override_font_sizes/font_size = 86
+text = "SELECT LEVEL"
+
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 973.0
+offset_top = 19.0
+offset_right = 1058.0
+offset_bottom = 119.0
+theme_override_colors/icon_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+icon = SubResource("AtlasTexture_n7idy")
+flat = true
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 432.0
+offset_right = 407.0
+offset_bottom = 664.0
+texture = ExtResource("12_wa6dx")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 872.0
+offset_top = 432.0
+offset_right = 1171.0
+offset_bottom = 664.0
+texture = ExtResource("12_wa6dx")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 573.0
+offset_right = 350.0
+offset_bottom = 617.0
+texture = SubResource("AtlasTexture_ce2fv")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 573.0
+offset_right = 168.0
+offset_bottom = 617.0
+texture = SubResource("AtlasTexture_ce2fv")
+expand_mode = 1
+flip_h = true
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 825.0
+offset_top = 573.0
+offset_right = 923.0
+offset_bottom = 617.0
+texture = SubResource("AtlasTexture_ce2fv")
+expand_mode = 1
+flip_h = true
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1022.0
+offset_top = 573.0
+offset_right = 1120.0
+offset_bottom = 617.0
+texture = SubResource("AtlasTexture_ce2fv")
+expand_mode = 1
+
+[node name="loading_screen" parent="." instance=ExtResource("14_sgmts")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="BUTTONSHOLDER/LVL1" to="." method="_on_lvl_1_pressed"]
+[connection signal="pressed" from="BUTTONSHOLDER/LVL2" to="." method="_on_lvl_2_pressed"]
+[connection signal="pressed" from="BUTTONSHOLDER/LVL3" to="." method="_on_lvl_3_pressed"]
+[connection signal="pressed" from="BUTTONSHOLDER/LVL4" to="." method="_on_lvl_4_pressed"]
+[connection signal="pressed" from="BUTTONSHOLDER/LVL5" to="." method="_on_lvl_5_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_select_level_pressed"]

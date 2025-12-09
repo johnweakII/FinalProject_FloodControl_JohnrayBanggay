@@ -1,0 +1,67 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgcjfw0rfhmqv"]
+
+[ext_resource type="Script" uid="uid://dgm62e86w5s5r" path="res://scenes/menu_2.gd" id="1_40eju"]
+[ext_resource type="Texture2D" uid="uid://chfksk45ry12s" path="res://assets/tiles.png" id="1_rqcyv"]
+[ext_resource type="Texture2D" uid="uid://bqx7n4e4fwl63" path="res://assets/buttons/pixil-frame-0 (2).png" id="3_nc8j6"]
+
+[node name="menu2" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_40eju")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(575, 312)
+scale = Vector2(0.314709, 0.281063)
+texture = ExtResource("1_rqcyv")
+region_enabled = true
+region_rect = Rect2(873.299, 331.674, 877.64, 1167.82)
+
+[node name="Exit" type="Button" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 474.0
+offset_top = 328.0
+offset_right = 672.0
+offset_bottom = 405.0
+size_flags_vertical = 3
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Exit"]
+position = Vector2(99.5, 37)
+scale = Vector2(0.380863, 0.39604)
+texture = ExtResource("1_rqcyv")
+region_enabled = true
+region_rect = Rect2(160.081, 1270.6, 533.079, 202.924)
+metadata/_edit_group_ = true
+
+[node name="restart" type="Button" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 474.0
+offset_top = 216.0
+offset_right = 672.0
+offset_bottom = 293.0
+size_flags_vertical = 3
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="restart"]
+position = Vector2(97.5, 38.5)
+scale = Vector2(0.379121, 0.386935)
+texture = ExtResource("1_rqcyv")
+region_enabled = true
+region_rect = Rect2(164.04, 818.84, 546.92, 199.65)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(575.5, 100)
+scale = Vector2(0.260898, 0.201681)
+texture = ExtResource("3_nc8j6")
+region_enabled = true
+region_rect = Rect2(880.772, 380.511, 1537.23, 476.207)
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]

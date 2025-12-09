@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3 uid="uid://ncr5myucj3t0"]
+
+[ext_resource type="Script" uid="uid://vvybpydt7dvu" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://chfksk45ry12s" path="res://assets/tiles.png" id="1_yqeox"]
+
+[node name="Menu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vjb58")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(582, 311)
+scale = Vector2(0.337458, 0.293265)
+texture = ExtResource("1_yqeox")
+region_enabled = true
+region_rect = Rect2(872.878, 313.615, 889.755, 1173.81)
+
+[node name="Exit" type="Button" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 478.0
+offset_top = 373.0
+offset_right = 676.0
+offset_bottom = 450.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Exit"]
+position = Vector2(98.5, 40.5)
+scale = Vector2(0.386539, 0.383085)
+texture = ExtResource("1_yqeox")
+region_enabled = true
+region_rect = Rect2(166.473, 1275.68, 520.195, 201.314)
+metadata/_edit_group_ = true
+
+[node name="Play" type="Button" parent="."]
+process_mode = 3
+layout_mode = 1
+offset_left = 478.0
+offset_top = 189.0
+offset_right = 676.0
+offset_bottom = 266.0
+size_flags_vertical = 3
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Play"]
+position = Vector2(100, 40)
+scale = Vector2(0.380038, 0.388349)
+texture = ExtResource("1_yqeox")
+region_enabled = true
+region_rect = Rect2(178.217, 591.346, 521.806, 206.145)
+metadata/_edit_group_ = true
+
+[node name="Option" type="Button" parent="."]
+process_mode = 3
+layout_mode = 1
+offset_left = 477.0
+offset_top = 285.5
+offset_right = 675.0
+offset_bottom = 362.5
+size_flags_vertical = 3
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Option"]
+position = Vector2(98.5, 41)
+scale = Vector2(0.382463, 0.387851)
+texture = ExtResource("1_yqeox")
+region_enabled = true
+region_rect = Rect2(158.104, 1049.27, 536.3, 214.198)
+metadata/_edit_group_ = true
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Option" to="." method="_on_option_pressed"]

@@ -1,0 +1,239 @@
+[gd_scene load_steps=20 format=3 uid="uid://5dmctuco6gyv"]
+
+[ext_resource type="Texture2D" uid="uid://chfksk45ry12s" path="res://assets/tiles.png" id="1_i2gav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cywyo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5m0qt"]
+font_size = 70
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vx0d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2gav"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1sf88"]
+font_size = 70
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2gav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tddo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y82gy"]
+font_size = 70
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tddo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihl6s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3vx0d"]
+line_spacing = 0.0
+font_size = 23
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cywyo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlst0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihl6s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dloai"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlst0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6bol"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dloai"]
+
+[node name="Controls" type="Control"]
+process_mode = 3
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 848.0
+offset_top = 504.0
+offset_right = 952.0
+offset_bottom = 600.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_cywyo")
+text = "↑"
+
+[node name="Label" type="Label" parent="Panel/Button"]
+layout_mode = 0
+offset_top = -2.0
+offset_right = 104.0
+offset_bottom = 94.0
+text = "↑"
+label_settings = SubResource("LabelSettings_5m0qt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="jump" type="TouchScreenButton" parent="Panel/Button"]
+position = Vector2(50.9999, 49.0001)
+scale = Vector2(4.87292, 4.71237)
+shape = SubResource("RectangleShape2D_3vx0d")
+action = "jump"
+
+[node name="Button2" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 495.0
+offset_right = 160.0
+offset_bottom = 589.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_i2gav")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Panel/Button2"]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 96.0
+text = "←"
+label_settings = SubResource("LabelSettings_1sf88")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="left" type="TouchScreenButton" parent="Panel/Button2"]
+position = Vector2(48, 48)
+rotation = 3.14159
+scale = Vector2(5.08553, 4.65181)
+shape = SubResource("RectangleShape2D_i2gav")
+action = "left"
+
+[node name="Button3" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 495.0
+offset_right = 296.0
+offset_bottom = 589.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_5tddo")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Panel/Button3"]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 94.0
+text = "→"
+label_settings = SubResource("LabelSettings_y82gy")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="right" type="TouchScreenButton" parent="Panel/Button3"]
+position = Vector2(56, 48)
+rotation = 3.14159
+scale = Vector2(5.03675, -4.46882)
+shape = SubResource("RectangleShape2D_5tddo")
+action = "right"
+
+[node name="Button4" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 504.0
+offset_right = 824.0
+offset_bottom = 600.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_ihl6s")
+
+[node name="Label" type="Label" parent="Panel/Button4"]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 96.0
+text = "Glider"
+label_settings = SubResource("LabelSettings_3vx0d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Glide" type="TouchScreenButton" parent="Panel/Button4"]
+position = Vector2(48, 48)
+scale = Vector2(5.68408, 4.65775)
+shape = SubResource("RectangleShape2D_cywyo")
+action = "glide"
+
+[node name="Button5" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 443.0
+offset_right = 774.0
+offset_bottom = 495.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_jlst0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Button5"]
+position = Vector2(27, 26)
+scale = Vector2(0.305147, 0.226852)
+texture = ExtResource("1_i2gav")
+region_enabled = true
+region_rect = Rect2(1574.07, 47, 136.71, 216.458)
+
+[node name="jump" type="TouchScreenButton" parent="Panel/Button5"]
+position = Vector2(27, 26)
+scale = Vector2(2.30226, 2.41877)
+shape = SubResource("RectangleShape2D_ihl6s")
+action = "jump_boost"
+
+[node name="Button6" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 813.0
+offset_top = 443.0
+offset_right = 866.0
+offset_bottom = 495.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_dloai")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Button6"]
+position = Vector2(28.0001, 26)
+scale = Vector2(0.227273, 0.196629)
+texture = ExtResource("1_i2gav")
+region_enabled = true
+region_rect = Rect2(1726.26, 74.9566, 132.912, 178.482)
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Panel/Button6"]
+position = Vector2(27, 26)
+scale = Vector2(2.57257, 2.29538)
+shape = SubResource("RectangleShape2D_jlst0")
+action = "speed_boost"
+
+[node name="Button7" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 899.0
+offset_top = 442.0
+offset_right = 952.0
+offset_bottom = 495.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_k6bol")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Button7"]
+position = Vector2(27, 23)
+scale = Vector2(0.142857, 0.15162)
+texture = ExtResource("1_i2gav")
+region_enabled = true
+region_rect = Rect2(1855.38, 40.7791, 224.052, 216.458)
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Panel/Button7"]
+position = Vector2(25.9999, 26)
+scale = Vector2(2.579, 2.08998)
+shape = SubResource("RectangleShape2D_dloai")
+action = "shield"
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Panel/Button3" to="." method="_on_button_3_pressed"]

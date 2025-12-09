@@ -1,0 +1,323 @@
+[gd_scene load_steps=25 format=3 uid="uid://b133vvtjecgyg"]
+
+[ext_resource type="Texture2D" uid="uid://chfksk45ry12s" path="res://assets/tiles.png" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://bb445kc21wen2" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://cl13adf75opiv" path="res://assets/player_2/pixilart-sprite (7).png" id="3_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://dm7dn1cjbyehw" path="res://assets/coin/coin3_16x16.png" id="4_6fi6k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5ysmq"]
+font_size = 50
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fi6k"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo2fv"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_047uy"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pdws"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd3ao"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i1j5"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mphia"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m4u7"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apjy4"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n1hp"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eld54"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3swnk"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkknv"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxdf7"]
+atlas = ExtResource("4_6fi6k")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5357l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fi6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo2fv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_047uy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pdws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd3ao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i1j5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mphia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0m4u7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apjy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5n1hp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eld54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3swnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkknv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxdf7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uo2fv"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_6fi6k"]
+font_size = 18
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+
+[node name="HUD" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -7.0
+offset_right = 26.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oo0fn")
+
+[node name="pause" type="Button" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 14.0
+offset_top = 19.0
+offset_right = 75.0
+offset_bottom = 63.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_uo2fv")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="pause"]
+position = Vector2(32.5, 22)
+scale = Vector2(0.324468, 0.22335)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(14.5775, 7.53134, 188.394, 197.584)
+metadata/_edit_group_ = true
+
+[node name="Jump_boost" type="Sprite2D" parent="."]
+position = Vector2(917, 96)
+scale = Vector2(0.173077, 0.153226)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(350.011, 16.7213, 234.344, 248.129)
+
+[node name="jump_icon" type="Sprite2D" parent="Jump_boost"]
+visible = false
+position = Vector2(-10.0485, 0)
+scale = Vector2(1.01933, 0.60079)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(1571.52, 55.0395, 128.615, 192.923)
+
+[node name="num_jump" type="Label" parent="Jump_boost"]
+anchors_preset = -1
+anchor_left = -0.714966
+anchor_top = -0.00153628
+anchor_right = -0.714966
+offset_left = 306.378
+offset_top = -82.2856
+offset_right = 474.378
+offset_bottom = 90.3334
+text = "0"
+label_settings = SubResource("LabelSettings_5ysmq")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="speed_boost" type="Sprite2D" parent="."]
+position = Vector2(917, 144.25)
+scale = Vector2(0.180392, 0.17364)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(335.455, 25.1399, 255.105, 239.161)
+
+[node name="speed_icon" type="Sprite2D" parent="speed_boost"]
+visible = false
+position = Vector2(-1.3113e-05, -2.84517)
+scale = Vector2(0.789285, 0.649456)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(1698.81, 67.8117, 168.593, 184.156)
+
+[node name="num_speed" type="Label" parent="speed_boost"]
+anchors_preset = -1
+anchor_left = -0.00196084
+anchor_top = 0.786012
+anchor_right = -0.00196084
+anchor_bottom = 0.786012
+offset_left = 133.1
+offset_top = -244.762
+offset_right = 240.1
+offset_bottom = -124.762
+text = "0"
+label_settings = SubResource("LabelSettings_5ysmq")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="shield" type="Sprite2D" parent="."]
+position = Vector2(916, 190)
+scale = Vector2(0.170833, 0.16309)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(340.937, 28.1166, 240.932, 233.846)
+
+[node name="shield_icon" type="Sprite2D" parent="shield"]
+visible = false
+position = Vector2(-7.51019e-05, -5.74325)
+scale = Vector2(0.588463, 0.60548)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(1870.48, 76.8901, 189.97, 181.5)
+
+[node name="num_shield" type="Label" parent="shield"]
+anchors_preset = -1
+anchor_left = -0.00172844
+anchor_top = -0.771855
+anchor_right = -0.00172844
+anchor_bottom = -0.771855
+offset_left = 143.83
+offset_top = 118.526
+offset_right = 301.83
+offset_bottom = 265.526
+text = "0"
+label_settings = SubResource("LabelSettings_5ysmq")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="umbrella_boost" type="Sprite2D" parent="."]
+position = Vector2(916, 240)
+scale = Vector2(0.168794, 0.164044)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(346.555, 28.9021, 233.846, 230.303)
+
+[node name="num_use" type="Label" parent="umbrella_boost"]
+anchors_preset = -1
+anchor_left = -0.000794505
+anchor_top = -0.994338
+anchor_right = -0.000794505
+anchor_bottom = -0.994338
+offset_left = 148.295
+offset_top = 179.93
+offset_right = 266.295
+offset_bottom = 277.93
+text = "0"
+label_settings = SubResource("LabelSettings_5ysmq")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="umbrella_icon" type="Sprite2D" parent="umbrella_boost"]
+visible = false
+position = Vector2(11.8486, -6.09588)
+scale = Vector2(0.182018, 0.132478)
+texture = ExtResource("3_6fi6k")
+region_enabled = true
+region_rect = Rect2(3132.26, 138.887, 778.902, 895.88)
+
+[node name="coins" type="Sprite2D" parent="."]
+position = Vector2(916, 288)
+scale = Vector2(0.168869, 0.166725)
+texture = ExtResource("1_ahhtf")
+region_enabled = true
+region_rect = Rect2(337.61, 25.8845, 256.218, 243.041)
+
+[node name="coin_loot" type="AnimatedSprite2D" parent="coins"]
+position = Vector2(0, -5.9978)
+scale = Vector2(6.65107, 5.4356)
+sprite_frames = SubResource("SpriteFrames_5357l")
+autoplay = "default"
+frame_progress = 0.35164
+
+[node name="coins" type="Label" parent="coins"]
+anchors_preset = -1
+anchor_left = -0.00156206
+anchor_top = -0.000814179
+anchor_right = -0.00156206
+anchor_bottom = -0.000814179
+offset_left = 148.443
+offset_top = -53.7832
+offset_right = 320.443
+offset_bottom = 69.2168
+text = "0"
+label_settings = SubResource("LabelSettings_uo2fv")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level" type="Label" parent="."]
+layout_mode = 0
+offset_left = 886.0
+offset_top = 32.0
+offset_right = 960.0
+offset_bottom = 64.0
+text = "Level - 0"
+label_settings = SubResource("LabelSettings_6fi6k")
+
+[connection signal="pressed" from="pause" to="." method="_on_pause_pressed"]

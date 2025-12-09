@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsv2yskg18rk4"]
+
+[ext_resource type="Texture2D" uid="uid://ceemkqteifyxq" path="res://assets/Sewer/remasteredSewerBrickCenterB.png" id="1_ms375"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tdcd"]
+size = Vector2(64, 32)
+
+[node name="moving_platform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ms375")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32.2652)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1tdcd")

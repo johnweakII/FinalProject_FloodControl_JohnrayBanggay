@@ -1,0 +1,176 @@
+[gd_scene load_steps=19 format=3 uid="uid://ddrky53bjqpkv"]
+
+[ext_resource type="Texture2D" uid="uid://dm4w4nogyexe4" path="res://assets/background/bg (3).png" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://c22ijs37w2dv0" path="res://scenes/credits.gd" id="1_8gwij"]
+[ext_resource type="FontFile" uid="uid://bf5ml2dqgdsor" path="res://assets/fonts/Dirty Headline.ttf" id="2_0ctdu"]
+[ext_resource type="FontFile" uid="uid://gxqdqb7tkqcr" path="res://assets/fonts/Awesome.ttf" id="3_2fbfq"]
+[ext_resource type="FontFile" uid="uid://brd245cvb76hg" path="res://assets/fonts/west-england/west_england/west_england.ttf" id="7_x5q3x"]
+[ext_resource type="Texture2D" uid="uid://c0ggkcmk43vp5" path="res://assets/sprite/pixil-frame-0 (6).png" id="8_ooihk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fbfq"]
+texture = ExtResource("1_0bpdh")
+modulate_color = Color(0.615686, 0.615686, 0.615686, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0ctdu"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_2fbfq"]
+_limits = [0.0, 2.3, 0.0, 1.0]
+_data = [Vector2(0, 0.982023), 0.0, 0.0, 0, 0, Vector2(1e-05, 1.13708), 0.0, 0.0, 0, 0, Vector2(0.0514706, 0), 0.0, 0.0, 0, 0, Vector2(0.169118, 1.80899), 0.0, 0.0, 0, 0, Vector2(0.529412, 2.3), 0.0, 0.0, 0, 0, Vector2(0.933824, 0.723596), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_jix8l"]
+curve = SubResource("Curve_2fbfq")
+
+[sub_resource type="Gradient" id="Gradient_8gwij"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.986752, 0.986752, 0.986752, 0.0784314, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_glbon"]
+gradient = SubResource("Gradient_8gwij")
+
+[sub_resource type="Curve" id="Curve_mah5v"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_kyhnv"]
+_limits = [0.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 30), -34.0546, -34.0546, 0, 0, Vector2(0.404412, 30), 0.0, 0.0, 0, 0, Vector2(1, 14.4944), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_ooihk"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_nlkkf"]
+curve_x = SubResource("Curve_mah5v")
+curve_y = SubResource("Curve_kyhnv")
+curve_z = SubResource("Curve_ooihk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ih6pn"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -200, 0)
+emission_shape = 3
+emission_box_extents = Vector3(570, 1, 1)
+gravity = Vector3(0, 4550, 0)
+scale_min = 0.2
+scale_over_velocity_curve = SubResource("CurveXYZTexture_nlkkf")
+color_initial_ramp = SubResource("GradientTexture1D_glbon")
+alpha_curve = SubResource("CurveTexture_jix8l")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih6pn"]
+atlas = ExtResource("8_ooihk")
+region = Rect2(76.6839, 35.8885, 15.3947, 17.9605)
+
+[node name="CREDITS" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8gwij")
+
+[node name="BACKGROUND" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2fbfq")
+
+[node name="RAIN" type="GPUParticles2D" parent="BACKGROUND"]
+material = SubResource("CanvasItemMaterial_0ctdu")
+position = Vector2(571, 213)
+amount = 1000
+lifetime = 0.5
+preprocess = 0.5
+visibility_rect = Rect2(-100, -100, 700, 100)
+process_material = SubResource("ParticleProcessMaterial_ih6pn")
+
+[node name="TITLE" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -89.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.552964, 0.229462, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.0481333, 0.042, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 12
+theme_override_constants/outline_size = 19
+theme_override_constants/shadow_outline_size = 17
+theme_override_fonts/font = ExtResource("2_0ctdu")
+theme_override_font_sizes/font_size = 132
+text = "FLOOD CONTROL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SUB_TITLE" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -416.0
+offset_top = 338.0
+offset_right = 351.0
+offset_bottom = 438.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.855907, 0.611539, 0.142679, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 11
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("3_2fbfq")
+theme_override_font_sizes/font_size = 64
+text = "The Mystic Shadows"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 0
+offset_left = -2.0
+offset_top = 3.0
+offset_right = 1147.0
+offset_bottom = 1426.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("7_x5q3x")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+scroll_following = true
+context_menu_enabled = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="back2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1056.0
+offset_top = -8.0
+offset_right = 1141.0
+offset_bottom = 92.0
+theme_override_colors/icon_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+icon = SubResource("AtlasTexture_ih6pn")
+flat = true
+expand_icon = true
+
+[connection signal="pressed" from="back2" to="." method="_on_back_2_pressed"]

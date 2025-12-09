@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3k4s4pjrefae"]
+
+[ext_resource type="Script" uid="uid://dd20t2jyrxadx" path="res://scripts/menu_3.gd" id="1_4i51d"]
+[ext_resource type="Texture2D" uid="uid://d2xrgjw6yd5n8" path="res://assets/tiles.png" id="1_oy62j"]
+[ext_resource type="PackedScene" uid="uid://cxp1tb2ng0ff4" path="res://scenes/volume_slider.tscn" id="2_lse0m"]
+[ext_resource type="LabelSettings" uid="uid://cy8mwgxkmhoho" path="res://assets/new_label_settings.tres" id="3_co1vy"]
+
+[node name="Menu_3" type="Control"]
+process_mode = 3
+z_index = 8
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4i51d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(728, 168)
+scale = Vector2(0.0908924, 0.0770479)
+texture = ExtResource("1_oy62j")
+offset = Vector2(-1694.31, 1813.4)
+region_enabled = true
+region_rect = Rect2(3254.92, 1225.95, 3062.79, 4120.45)
+
+[node name="Master" parent="." instance=ExtResource("2_lse0m")]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 211.0
+offset_right = 664.0
+offset_bottom = 269.0
+bus_name = "Master"
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Master"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "MASTER VOLUME"
+label_settings = ExtResource("3_co1vy")
+metadata/_edit_group_ = true
+
+[node name="Music" parent="." instance=ExtResource("2_lse0m")]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 352.0
+offset_right = 664.0
+offset_bottom = 410.0
+bus_name = "Music"
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Music"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "MUSIC VOLUME"
+label_settings = ExtResource("3_co1vy")
+metadata/_edit_group_ = true
+
+[node name="SFX" parent="." instance=ExtResource("2_lse0m")]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 283.0
+offset_right = 664.0
+offset_bottom = 341.0
+bus_name = "SFX"
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="SFX"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "SFX VOLUME"
+label_settings = ExtResource("3_co1vy")
+metadata/_edit_group_ = true
+
+[node name="Exit" type="Button" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 512.0
+offset_top = 400.0
+offset_right = 632.0
+offset_bottom = 448.0
+size_flags_vertical = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="Exit"]
+position = Vector2(60, 23.9748)
+scale = Vector2(0.0642398, 0.0703521)
+texture = ExtResource("1_oy62j")
+region_enabled = true
+region_rect = Rect2(623.664, 4672.4, 1868.13, 683.871)
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

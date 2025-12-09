@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqtr5matoisw2"]
+
+[ext_resource type="AudioStream" uid="uid://n22vtq8pjyn4" path="res://assets/audio/upuan-gloc-9-karaoke-version-high-quality-instrumental_nZSoHsF3.mp3" id="1_anprf"]
+
+[node name="BG" type="AudioStreamPlayer2D"]
+process_mode = 3
+stream = ExtResource("1_anprf")
+autoplay = true
+max_distance = 9.22337e+18
+bus = &"Music"
+parameters/looping = true

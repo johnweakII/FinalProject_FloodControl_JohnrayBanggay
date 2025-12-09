@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://3h6j6sgxrtrc"]
+
+[ext_resource type="Texture2D" uid="uid://cx8whu7x2wjch" path="res://assets/waste/banana-Sheet.png" id="1_8ykly"]
+[ext_resource type="Script" uid="uid://c1n0351ltd84f" path="res://scenes/plastic_waste.gd" id="2_ffnjh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffnjh"]
+atlas = ExtResource("1_8ykly")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7nww"]
+atlas = ExtResource("1_8ykly")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51dnc"]
+atlas = ExtResource("1_8ykly")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc3to"]
+atlas = ExtResource("1_8ykly")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hr10a"]
+atlas = ExtResource("1_8ykly")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_snaui"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffnjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7nww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51dnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc3to")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hr10a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="banana_Waste" type="AnimatedSprite2D"]
+z_index = 2
+scale = Vector2(0.2225, 0.244998)
+sprite_frames = SubResource("SpriteFrames_snaui")
+frame_progress = 0.207167
+script = ExtResource("2_ffnjh")

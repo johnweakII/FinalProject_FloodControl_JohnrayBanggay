@@ -1,0 +1,635 @@
+[gd_scene load_steps=47 format=3 uid="uid://tm570xxv8etq"]
+
+[ext_resource type="Script" uid="uid://bsvfuf2yksyhd" path="res://scenes/main_menu.gd" id="1_oa1go"]
+[ext_resource type="Texture2D" uid="uid://dm4w4nogyexe4" path="res://assets/background/bg (3).png" id="1_rtw2f"]
+[ext_resource type="FontFile" uid="uid://dpedqfbqhi4ku" path="res://assets/fonts/pixel-game/Pixel Game.otf" id="2_oa1go"]
+[ext_resource type="FontFile" uid="uid://brd245cvb76hg" path="res://assets/fonts/west-england/west_england/west_england.ttf" id="3_lgwnu"]
+[ext_resource type="FontFile" uid="uid://bf5ml2dqgdsor" path="res://assets/fonts/Dirty Headline.ttf" id="3_tbmy8"]
+[ext_resource type="FontFile" uid="uid://gxqdqb7tkqcr" path="res://assets/fonts/Awesome.ttf" id="4_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://bm0ckekrdn4co" path="res://assets/sprite/sprite/pixil-frame-0 (1).png" id="6_flqon"]
+[ext_resource type="Script" uid="uid://du7ks30lsuddf" path="res://scenes/volume_slider.gd" id="7_flqon"]
+[ext_resource type="Texture2D" uid="uid://cfs7uoxv7avju" path="res://assets/icon/Pixelated Icons/Icons_GUI_RED/GUI_Icon_Red_Sound_On.png" id="8_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://c0ggkcmk43vp5" path="res://assets/sprite/pixil-frame-0 (6).png" id="9_5dd4i"]
+[ext_resource type="Script" uid="uid://cs6r5v23c8val" path="res://scenes/rich_text_label_how_to_play.gd" id="10_flqon"]
+[ext_resource type="Texture2D" uid="uid://g4dabetlu1hq" path="res://assets/sprite/newsprite/sprite/talking pol.png" id="11_flqon"]
+[ext_resource type="PackedScene" uid="uid://8pqu04nbfotf" path="res://scenes/loading_screen.tscn" id="12_flqon"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glbon"]
+texture = ExtResource("1_rtw2f")
+modulate_color = Color(0.617455, 0.617455, 0.617455, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nlkkf"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_qe12f"]
+_limits = [0.0, 2.3, 0.0, 1.0]
+_data = [Vector2(0, 0.982023), 0.0, 0.0, 0, 0, Vector2(1e-05, 1.13708), 0.0, 0.0, 0, 0, Vector2(0.0514706, 0), 0.0, 0.0, 0, 0, Vector2(0.169118, 1.80899), 0.0, 0.0, 0, 0, Vector2(0.529412, 2.3), 0.0, 0.0, 0, 0, Vector2(0.933824, 0.723596), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_oa1go"]
+curve = SubResource("Curve_qe12f")
+
+[sub_resource type="Gradient" id="Gradient_dy7ct"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.986752, 0.986752, 0.986752, 0.0784314, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tbmy8"]
+gradient = SubResource("Gradient_dy7ct")
+
+[sub_resource type="Curve" id="Curve_0k4wn"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_j5v2v"]
+_limits = [0.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 30), -34.0546, -34.0546, 0, 0, Vector2(0.404412, 30), 0.0, 0.0, 0, 0, Vector2(1, 14.4944), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_iotk1"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_jk1qb"]
+curve_x = SubResource("Curve_0k4wn")
+curve_y = SubResource("Curve_j5v2v")
+curve_z = SubResource("Curve_iotk1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cm266"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -200, 0)
+emission_shape = 3
+emission_box_extents = Vector3(570, 1, 1)
+gravity = Vector3(0, 4550, 0)
+scale_min = 0.2
+scale_over_velocity_curve = SubResource("CurveXYZTexture_jk1qb")
+color_initial_ramp = SubResource("GradientTexture1D_tbmy8")
+alpha_curve = SubResource("CurveTexture_oa1go")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ajci"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7b55j"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pajh"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7ex8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8gd2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_oa1go"]
+color = Color(1, 1, 1, 1)
+thickness = 10
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_tbmy8"]
+color = Color(0.760784, 0.392157, 0, 1)
+thickness = 10
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_jk1qb"]
+color = Color(0.760784, 0.392157, 0, 1)
+thickness = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
+atlas = ExtResource("9_5dd4i")
+region = Rect2(29, 85.5, 36, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lgwnu"]
+texture = SubResource("AtlasTexture_5dd4i")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
+bg_color = Color(0.086046, 0.100378, 0.129053, 1)
+border_width_left = 13
+border_width_top = 13
+border_width_right = 13
+border_width_bottom = 13
+border_color = Color(0.956863, 0.635294, 0.380392, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.921569, 0.494118, 0.203922, 1)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flqon"]
+bg_color = Color(0.921044, 0.291956, 0.14773, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcqid"]
+bg_color = Color(0.796078, 0.231373, 0.0980392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgwnu"]
+bg_color = Color(0.605456, 0.326774, 0.0110178, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.217649, 0.160264, 0.0107169, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcqid"]
+atlas = ExtResource("11_flqon")
+region = Rect2(0, 0, 1536, 1536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ajci"]
+atlas = ExtResource("11_flqon")
+region = Rect2(1536, 0, 1536, 1536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b55j"]
+atlas = ExtResource("11_flqon")
+region = Rect2(3072, 0, 1536, 1536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pajh"]
+atlas = ExtResource("11_flqon")
+region = Rect2(4608, 0, 1536, 1536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7ex8"]
+atlas = ExtResource("11_flqon")
+region = Rect2(6144, 0, 1536, 1536)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a8gd2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcqid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ajci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b55j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pajh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7ex8")
+}],
+"loop": true,
+"name": &"talking",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlkkf"]
+atlas = ExtResource("6_flqon")
+region = Rect2(3838.7, 591.531, 948.27, 999.096)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe12f"]
+atlas = ExtResource("6_flqon")
+region = Rect2(5760.87, 770.502, 794.496, 1127.67)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oa1go")
+
+[node name="BACKGROUND" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_glbon")
+
+[node name="RAIN" type="GPUParticles2D" parent="BACKGROUND"]
+material = SubResource("CanvasItemMaterial_nlkkf")
+position = Vector2(571, 213)
+amount = 1000
+lifetime = 0.5
+preprocess = 0.5
+visibility_rect = Rect2(-100, -100, 700, 100)
+process_material = SubResource("ParticleProcessMaterial_cm266")
+
+[node name="MAINBUTTONS" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.0
+offset_top = -44.0
+offset_right = 174.0
+offset_bottom = 197.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="PLAY" type="Button" parent="MAINBUTTONS"]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788705, 0.59098, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_1ajci")
+text = "PLAY"
+
+[node name="SELECT LEVEL" type="Button" parent="MAINBUTTONS"]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_7b55j")
+text = " SELECT LEVEL"
+
+[node name="CREDITS" type="Button" parent="MAINBUTTONS"]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_5pajh")
+text = "CREDITS
+"
+
+[node name="SETTINGS" type="Button" parent="MAINBUTTONS"]
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_j7ex8")
+text = "SETTINGS
+"
+expand_icon = true
+
+[node name="QUIT" type="Button" parent="MAINBUTTONS"]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_a8gd2")
+text = "QUIT
+"
+
+[node name="TITLE" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -414.0
+offset_top = 27.0
+offset_right = 511.0
+offset_bottom = 205.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.552964, 0.229462, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.0481333, 0.042, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 12
+theme_override_constants/outline_size = 19
+theme_override_constants/shadow_outline_size = 17
+theme_override_fonts/font = ExtResource("3_tbmy8")
+theme_override_font_sizes/font_size = 132
+text = "FLOOD CONTROL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SUB_TITLE" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -378.0
+offset_top = 129.0
+offset_right = 389.0
+offset_bottom = 229.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.855907, 0.611539, 0.142679, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 11
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("4_jk1qb")
+theme_override_font_sizes/font_size = 64
+text = "The Mystic Shadows"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SETTINGSPANEL" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -251.5
+offset_top = -170.0
+offset_right = 251.5
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SETTINGSPANEL"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 115.0
+offset_top = 13.0
+offset_right = -128.0
+offset_bottom = 178.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.901961, 0.486275, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.807843, 0.717647, 0.0784314, 1)
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("2_oa1go")
+theme_override_font_sizes/font_size = 80
+text = "SETTINGS
+"
+
+[node name="MUSIC" type="HSlider" parent="SETTINGSPANEL"]
+layout_mode = 0
+offset_left = 170.5
+offset_top = 156.0
+offset_right = 424.5
+offset_bottom = 172.0
+theme_override_styles/slider = SubResource("StyleBoxLine_oa1go")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_tbmy8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_jk1qb")
+max_value = 2.5
+step = 0.001
+value = 0.86
+script = ExtResource("7_flqon")
+bus_name = "Music"
+
+[node name="MUSIC" type="Label" parent="SETTINGSPANEL/MUSIC"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -123.0
+offset_top = -7.0
+offset_right = -299.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("2_oa1go")
+theme_override_font_sizes/font_size = 38
+text = "MUSIC
+"
+
+[node name="TextureRect" type="TextureRect" parent="SETTINGSPANEL/MUSIC"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.059
+offset_left = -47.0
+offset_top = -12.0
+offset_right = -7.0
+offset_bottom = 24.056
+texture = ExtResource("8_tbmy8")
+expand_mode = 1
+
+[node name="SOUND_EFFECTS" type="HSlider" parent="SETTINGSPANEL"]
+layout_mode = 0
+offset_left = 173.5
+offset_top = 221.0
+offset_right = 427.5
+offset_bottom = 237.0
+theme_override_styles/slider = SubResource("StyleBoxLine_oa1go")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_tbmy8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_jk1qb")
+max_value = 3.0
+step = 0.001
+value = 1.0
+script = ExtResource("7_flqon")
+bus_name = "SFX"
+
+[node name="SOUND_EFFECTS" type="Label" parent="SETTINGSPANEL/SOUND_EFFECTS"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -109.0
+offset_top = -12.0
+offset_right = -199.0
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("2_oa1go")
+theme_override_font_sizes/font_size = 38
+text = "SFX
+"
+
+[node name="TextureRect" type="TextureRect" parent="SETTINGSPANEL/SOUND_EFFECTS"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.059
+offset_left = -47.0
+offset_top = -12.0
+offset_right = -7.0
+offset_bottom = 24.056
+texture = ExtResource("8_tbmy8")
+expand_mode = 1
+
+[node name="BACK" type="Button" parent="SETTINGSPANEL"]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 276.0
+offset_right = 324.0
+offset_bottom = 341.0
+size_flags_vertical = 2
+theme_override_colors/font_hover_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_hover_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.788235, 0.592157, 0, 1)
+theme_override_constants/outline_size = 6
+flat = true
+expand_icon = true
+
+[node name="Label" type="Label" parent="SETTINGSPANEL/BACK"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 7.0
+offset_right = 139.0
+offset_bottom = 54.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 7
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_lgwnu")
+text = "MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="INSTRUCTIONPANEL" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1147.0
+offset_bottom = 652.0
+
+[node name="Panel" type="Panel" parent="INSTRUCTIONPANEL"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 23.0
+offset_right = 1110.0
+offset_bottom = 578.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5dd4i")
+
+[node name="CONTINUEBUTTON" type="Button" parent="INSTRUCTIONPANEL/Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -32.0
+offset_right = 132.5
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.940175, 0.925608, 0.279085, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/hover = SubResource("StyleBoxFlat_flqon")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rcqid")
+theme_override_styles/normal = SubResource("StyleBoxFlat_lgwnu")
+text = "CONTINUE PLAYING..."
+expand_icon = true
+
+[node name="MONOLOGUE_TEXT" type="RichTextLabel" parent="INSTRUCTIONPANEL/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.037
+anchor_bottom = 0.079
+offset_left = 42.0
+offset_top = 91.0
+offset_right = 648.484
+offset_bottom = 456.155
+theme_override_fonts/normal_font = ExtResource("3_lgwnu")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+scroll_active = false
+scroll_following = true
+script = ExtResource("10_flqon")
+
+[node name="Sprite2D" type="Sprite2D" parent="INSTRUCTIONPANEL/Panel"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="INSTRUCTIONPANEL/Panel/Sprite2D"]
+position = Vector2(889, 157)
+rotation = -6.28319
+scale = Vector2(-0.831025, 0.878685)
+sprite_frames = SubResource("SpriteFrames_a8gd2")
+animation = &"talking"
+autoplay = "talking"
+frame_progress = 0.44215
+
+[node name="Label" type="Label" parent="INSTRUCTIONPANEL"]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 41.0
+offset_right = 534.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0.905882, 0.435294, 0.317647, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_oa1go")
+theme_override_font_sizes/font_size = 83
+text = "HOW TO PLAY?"
+
+[node name="SHOP" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 568.0
+offset_right = 184.0
+offset_bottom = 642.0
+theme_override_colors/icon_pressed_color = Color(0.839216, 0.447059, 0.101961, 1)
+theme_override_colors/font_color = Color(0.909899, 0.631361, 0.25351, 1)
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 30
+text = "SHOP"
+icon = SubResource("AtlasTexture_nlkkf")
+flat = true
+expand_icon = true
+
+[node name="INSTRUCTION" type="Button" parent="."]
+layout_mode = 0
+offset_left = 887.0
+offset_top = 561.0
+offset_right = 1134.0
+offset_bottom = 637.0
+theme_override_colors/icon_pressed_color = Color(0.839216, 0.447059, 0.101961, 1)
+theme_override_colors/font_color = Color(0.909804, 0.631373, 0.254902, 1)
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 30
+text = "HOW TO PLAY
+"
+icon = SubResource("AtlasTexture_qe12f")
+flat = true
+expand_icon = true
+
+[node name="VERSION1_0" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 16.0
+offset_right = 1133.0
+offset_bottom = 40.0
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_lgwnu")
+theme_override_font_sizes/font_size = 20
+text = "Version 1.0"
+
+[node name="loading_screen" parent="." instance=ExtResource("12_flqon")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="MAINBUTTONS/PLAY" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MAINBUTTONS/SELECT LEVEL" to="." method="_on_select_level_pressed"]
+[connection signal="pressed" from="MAINBUTTONS/CREDITS" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="MAINBUTTONS/SETTINGS" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MAINBUTTONS/QUIT" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="SETTINGSPANEL/BACK" to="." method="_on_back_settings_pressed"]
+[connection signal="pressed" from="INSTRUCTIONPANEL/Panel/CONTINUEBUTTON" to="." method="_on_continuebutton_pressed"]
+[connection signal="pressed" from="SHOP" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="INSTRUCTION" to="." method="_on_instruction_pressed"]

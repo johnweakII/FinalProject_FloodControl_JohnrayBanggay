@@ -1,0 +1,87 @@
+[gd_scene load_steps=13 format=3 uid="uid://vdvbv05hxqnp"]
+
+[ext_resource type="Texture2D" uid="uid://b1f2g72esmn6x" path="res://assets/jump.png" id="1_ljefm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ex430"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lnlp"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te2g3"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dc66n"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqpgy"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyu5f"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5efe4"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(192, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tuoq"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(384, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72h2k"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(576, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6jnh"]
+atlas = ExtResource("1_ljefm")
+region = Rect2(768, 192, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rysu2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ex430")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lnlp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te2g3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dc66n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqpgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyu5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5efe4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tuoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72h2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6jnh")
+}],
+"loop": true,
+"name": &"jump1",
+"speed": 15.0
+}]
+
+[node name="jump1" type="AnimatedSprite2D"]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_rysu2")
+animation = &"jump1"
+frame_progress = 0.857183

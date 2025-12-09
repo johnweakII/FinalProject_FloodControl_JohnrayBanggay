@@ -1,0 +1,114 @@
+[gd_scene load_steps=8 format=3 uid="uid://cuug7sjrwd0gs"]
+
+[ext_resource type="Script" uid="uid://de3a1clfntpf" path="res://scenes/all_levels_complete.gd" id="1_tqgqo"]
+[ext_resource type="Texture2D" uid="uid://chfksk45ry12s" path="res://assets/tiles.png" id="2_b0h6d"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tqgqo"]
+font_size = 29
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_b0h6d"]
+font_size = 15
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6ygpo"]
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bu40o"]
+font_size = 29
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2c2w4"]
+line_spacing = 0.0
+font_size = 18
+font_color = Color(1, 1, 0, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="All_levels_complete" type="Control"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tqgqo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576.5, 316)
+scale = Vector2(0.318553, 0.285963)
+texture = ExtResource("2_b0h6d")
+region_enabled = true
+region_rect = Rect2(1784.75, 339.962, 857.25, 1147.5)
+
+[node name="Label" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 587.0
+offset_top = 280.0
+offset_right = 690.0
+offset_bottom = 334.0
+text = "00:00"
+label_settings = SubResource("LabelSettings_tqgqo")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 290.0
+offset_right = 588.0
+offset_bottom = 315.0
+text = "Time Completed:"
+label_settings = SubResource("LabelSettings_b0h6d")
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 340.0
+offset_right = 584.0
+offset_bottom = 363.0
+text = "Coins Collected:"
+label_settings = SubResource("LabelSettings_6ygpo")
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 588.0
+offset_top = 332.0
+offset_right = 628.0
+offset_bottom = 372.0
+text = "0"
+label_settings = SubResource("LabelSettings_bu40o")
+
+[node name="Label5" type="Label" parent="."]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 184.0
+offset_right = 713.0
+offset_bottom = 280.0
+text = "🎉CONGRATULATIONS 🎉
+FOR 
+COMPLETING ALL LEVELS"
+label_settings = SubResource("LabelSettings_2c2w4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 408.0
+offset_right = 624.0
+offset_bottom = 448.0
+
+[node name="Sprite2D2" type="Sprite2D" parent="Exit"]
+position = Vector2(52, 20)
+scale = Vector2(0.205534, 0.224719)
+texture = ExtResource("2_b0h6d")
+region_enabled = true
+region_rect = Rect2(167.375, 1292.7, 506.25, 178.875)
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

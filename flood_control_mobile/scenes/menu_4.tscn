@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5e84m0v23b7j"]
+
+[ext_resource type="Script" uid="uid://gdywrxavdpww" path="res://scenes/menu_4.gd" id="1_a4e1h"]
+[ext_resource type="Texture2D" uid="uid://chfksk45ry12s" path="res://assets/tiles.png" id="1_d2fvr"]
+[ext_resource type="Texture2D" uid="uid://bqx7n4e4fwl63" path="res://assets/buttons/pixil-frame-0 (2).png" id="3_c2j1i"]
+
+[node name="menu_4" type="Control"]
+z_index = 8
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a4e1h")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(573, 307.5)
+scale = Vector2(0.293333, 0.237361)
+texture = ExtResource("1_d2fvr")
+region_enabled = true
+region_rect = Rect2(859.204, 326.938, 900.73, 1167.5)
+
+[node name="exit" type="Button" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+offset_left = 476.0
+offset_top = 336.0
+offset_right = 668.0
+offset_bottom = 407.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="exit"]
+position = Vector2(93, 37)
+scale = Vector2(0.370094, 0.366337)
+texture = ExtResource("1_d2fvr")
+region_enabled = true
+region_rect = Rect2(151.4, 1278.2, 535.701, 202.4)
+metadata/_edit_group_ = true
+
+[node name="next level" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 476.0
+offset_top = 232.0
+offset_right = 668.0
+offset_bottom = 308.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="next level"]
+position = Vector2(96, 43.5)
+scale = Vector2(0.117145, 0.146712)
+texture = ExtResource("3_c2j1i")
+region_enabled = true
+region_rect = Rect2(639.223, 994.103, 1639.07, 593.244)
+metadata/_edit_group_ = true
+
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="next level" to="." method="_on_next_level_pressed"]

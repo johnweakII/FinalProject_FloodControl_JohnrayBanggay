@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dd5opt5j5f6gg"]
+
+[ext_resource type="Texture2D" uid="uid://f1ydypu3veyq" path="res://123.jpg" id="1_mi635"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lce2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_631su"]
+size = Vector2(77.5, 22)
+
+[node name="StaticBody2D2" type="StaticBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_lce2v")
+
+[node name="123" type="Sprite2D" parent="."]
+position = Vector2(4.00003, 3.00002)
+scale = Vector2(0.199538, 0.0611113)
+texture = ExtResource("1_mi635")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+position = Vector2(5, 3)
+shape = SubResource("RectangleShape2D_631su")
